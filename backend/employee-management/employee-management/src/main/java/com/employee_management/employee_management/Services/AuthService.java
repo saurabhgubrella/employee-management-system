@@ -38,6 +38,7 @@ public class AuthService {
     }
 
 
+
     public EmployeeResponse register(RegisterRequest request) {
 
         if (employeeRepository.existsByEmail(request.email())) {
@@ -49,43 +50,36 @@ public class AuthService {
         employee.setName(request.name());
         employee.setEmail(request.email());
         employee.setPassword(passwordEncoder.encode(request.password()));
-        Department department = departmentRepository.findById(request.departmentId())
-                .orElseThrow(() -> new RuntimeException("Department not found"));
 
-        employee.setDepartment(department);
+        if (request.departmentId() != null) {
+            Department department = departmentRepository.findById(request.departmentId())
+                    .orElseThrow(() -> new RuntimeException("Department not found"));
+
+            employee.setDepartment(department);
+        }
+
         employee.setRole(Role.EMPLOYEE);
 
         Employee savedEmployee = employeeRepository.save(employee);
 
         return EmployeeResponseMapper.toResponse(savedEmployee);
     }
-
-
     public List<EmployeeResponse> getAllEmployees() {
 
-        return employeeRepository.findAll()
+        return employeeRepository.findAllWithDepartment()
                 .stream()
                 .map(EmployeeResponseMapper::toResponse)
                 .toList();
     }
 
-    public EmployeeResponse getEmployeeById(Long id, Employee currentUser) {
+    public EmployeeResponse getEmployeeById(Long id) {
 
-        Employee employee = employeeRepository.findById(id)
+        Employee employee = employeeRepository.findByIdWithDepartment(id)
                 .orElseThrow(() ->
                         new EmployeeNotFoundException(
                                 "Employee not found with id: " + id
                         )
                 );
-
-        // Only ADMIN or the employee themselves can access this record
-        if (currentUser.getRole() != Role.ADMIN &&
-                !employee.getId().equals(currentUser.getId())) {
-
-            throw new AccessDeniedException(
-                    "You are not allowed to access another employee's profile"
-            );
-        }
 
         return EmployeeResponseMapper.toResponse(employee);
     }
@@ -160,7 +154,7 @@ public class AuthService {
 
         String token = jwtService.generateToken(employee);
 
-        return new LoginResponse(token, "Login successful");
+        return new LoginResponse(token, "Login successful", employee.getRole());
     }
 
     public EmployeeResponse getMyProfile(Employee currentUser) {
@@ -196,5 +190,28 @@ public class AuthService {
         );
 
         employeeRepository.save(currentUser);
+    }
+
+    @Transactional
+    public EmployeeResponse assignDepartment(
+            Long employeeId,
+            AssignDepartmentRequest request) {
+
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() ->
+                        new EmployeeNotFoundException(
+                                "Employee not found with id: " + employeeId
+                        ));
+
+        Department department = departmentRepository.findById(
+                        request.departmentId())
+                .orElseThrow(() ->
+                        new RuntimeException("Department not found"));
+
+        employee.setDepartment(department);
+
+        Employee updatedEmployee = employeeRepository.save(employee);
+
+        return EmployeeResponseMapper.toResponse(updatedEmployee);
     }
 }

@@ -46,19 +46,44 @@ public class SecurityConfig {
                                 "/api/auth/login"
                         ).permitAll()
 
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/departments"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/departments"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/departments/**"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/departments/**"
+                        ).hasRole("ADMIN")
+
                         .requestMatchers("/h2-console/**").permitAll()
 
-                        // Admin-only endpoints
+                        // Employee data can be viewed by any authenticated user
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/auth/employees"
-                        ).hasRole("ADMIN")
+                        ).authenticated()
 
+                        // Admin-only endpoints
                         .requestMatchers(
                                 HttpMethod.DELETE,
                                 "/api/auth/employees/**"
                         ).hasRole("ADMIN")
 
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/auth/employees/*/department"
+                        ).hasRole("ADMIN")
                         // Any authenticated employee or admin
                         .anyRequest().authenticated()
                 )

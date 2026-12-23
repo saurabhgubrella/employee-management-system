@@ -1,0 +1,123 @@
+.form {
+  display: grid;
+  gap: 21px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: #34405a;
+  font-size: 13px;
+  font-weight: 650;
+
+  label {
+    cursor: pointer;
+  }
+
+  input {
+    width: 100%;
+    min-height: 49px;
+    border: 1px solid #dfe4ee;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #1d2945;
+    padding: 0 13px;
+    font-size: 14px;
+    font-weight: 450;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+
+    &::placeholder {
+      color: #a0a8b8;
+    }
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgb(49 87 213 / 12%);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #d92d20;
+    }
+  }
+}
+
+.passwordLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.passwordInput {
+  position: relative;
+
+  input {
+    padding-right: 62px;
+  }
+}
+
+.visibilityButton {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #64718d;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.error {
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--color-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgb(49 87 213 / 25%);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}

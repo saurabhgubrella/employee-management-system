@@ -1,0 +1,380 @@
+.page {
+  display: grid;
+  gap: 24px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+
+  h1 {
+    margin: 5px 0 0;
+    color: #1d2945;
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.045em;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.countCard,
+.tableCard,
+.messageCard,
+.errorCard {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.countCard {
+  display: grid;
+  min-width: 172px;
+  gap: 4px;
+  padding: 16px 20px;
+}
+
+.countValue {
+  color: #1d2945;
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.countLabel {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.tableCard {
+  overflow: hidden;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+  }
+
+  th {
+    background: #f7f8fc;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  td {
+    color: #58647b;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.employeeName {
+  color: #263251 !important;
+  font-weight: 700;
+}
+
+.employeeCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.employeeAvatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgb(49 87 213 / 15%);
+}
+
+.actionsCell {
+  width: 56px;
+  text-align: right;
+}
+
+.actionsButton {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #64718d;
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: #dce3f4;
+    background: #eef2ff;
+    color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.modalOverlay {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(20 29 49 / 42%);
+  inset: 0;
+}
+
+.modal {
+  position: relative;
+  width: min(420px, 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  padding: 28px;
+  box-shadow: 0 24px 65px rgb(34 50 94 / 20%);
+
+  h2 {
+    margin: 0;
+    padding-right: 28px;
+    color: #1d2945;
+    font-size: 20px;
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #64718d;
+  cursor: pointer;
+  font-size: 23px;
+  line-height: 1;
+
+  &:hover {
+    background: #f1f3f8;
+  }
+}
+
+.modalDescription {
+  margin: 10px 0 22px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.profileAction,
+.secondaryAction,
+.deleteAction {
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.profileAction {
+  border: 0;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.secondaryAction {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: #34405a;
+}
+
+.deleteAction {
+  border: 1px solid #d92d20;
+  background: #fff4f2;
+  color: #a4261d;
+}
+
+.deleteError,
+.actionError {
+  margin: -8px 0 18px;
+  color: #a4261d;
+  font-size: 13px;
+}
+
+.assignmentForm {
+  display: grid;
+  gap: 18px;
+}
+
+.departmentField {
+  display: grid;
+  gap: 7px;
+  color: #34405a;
+  font-size: 12px;
+  font-weight: 650;
+
+  select {
+    min-height: 44px;
+    border: 1px solid #dfe4ee;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #1d2945;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 450;
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgb(49 87 213 / 12%);
+    }
+  }
+}
+
+.departmentMessage {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.departmentError {
+  display: grid;
+  gap: 10px;
+  color: #a4261d;
+  font-size: 13px;
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    min-height: 36px;
+    justify-self: start;
+    border: 0;
+    border-radius: 7px;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+  }
+}
+
+.messageCard,
+.errorCard {
+  padding: 22px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.errorCard {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  border-color: #f2c4c0;
+  background: #fff8f7;
+  color: #a4261d;
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    min-height: 38px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0 13px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .countCard {
+    min-width: 0;
+  }
+}

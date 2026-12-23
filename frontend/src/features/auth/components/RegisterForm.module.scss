@@ -1,0 +1,117 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: #34405a;
+  font-size: 13px;
+  font-weight: 650;
+
+  label {
+    cursor: pointer;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #dfe4ee;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #1d2945;
+    padding: 0 13px;
+    font-size: 14px;
+    font-weight: 450;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+
+    &::placeholder {
+      color: #a0a8b8;
+    }
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgb(49 87 213 / 12%);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #d92d20;
+    }
+  }
+
+  select {
+    cursor: pointer;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2344516b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+    padding-right: 40px;
+  }
+
+  option {
+    background: #fff;
+    color: #1d2945;
+    font-size: 16px;
+  }
+
+  option:checked {
+    background: #206bd2;
+    color: #fff;
+  }
+}
+
+.hint,
+.error {
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.hint {
+  color: #8992a5;
+}
+
+.error {
+  color: #b42318;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--color-primary-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgb(49 87 213 / 25%);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}

@@ -10,7 +10,10 @@ public class EmployeeResponseMapper {
                 employee.getId(),
                 employee.getName(),
                 employee.getEmail(),
-                employee.getDepartment().getDepartmentName()
+                employee.getDepartment() != null
+                        ? employee.getDepartment().getDepartmentName()
+                        : null,
+                employee.getRole()
         );
     }
 }

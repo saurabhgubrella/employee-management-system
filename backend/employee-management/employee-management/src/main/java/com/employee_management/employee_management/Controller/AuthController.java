@@ -35,11 +35,9 @@ import java.util.List;
         }
 
         @GetMapping("/employees/{id}")
-        public EmployeeResponse getEmployeeById(
-                @PathVariable Long id,
-                @AuthenticationPrincipal Employee currentUser) {
+        public EmployeeResponse getEmployeeById(@PathVariable Long id) {
 
-            return authService.getEmployeeById(id, currentUser);
+            return authService.getEmployeeById(id);
         }
         @PutMapping("/employee/{id}")
         public EmployeeResponse updateEmployee(
@@ -85,6 +83,17 @@ import java.util.List;
             System.out.println("Current user ID: " +
                     (currentUser != null ? currentUser.getId() : null));
             return ResponseEntity.ok("Password changed successfully");
+        }
+
+        @PatchMapping("/employees/{employeeId}/department")
+        public ResponseEntity<EmployeeResponse> assignDepartment(
+                @PathVariable Long employeeId,
+                @Valid @RequestBody AssignDepartmentRequest request) {
+
+            EmployeeResponse response =
+                    authService.assignDepartment(employeeId, request);
+
+            return ResponseEntity.ok(response);
         }
 
 }

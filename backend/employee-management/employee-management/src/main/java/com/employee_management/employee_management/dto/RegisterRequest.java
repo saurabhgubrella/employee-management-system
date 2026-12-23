@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
-
         @NotBlank(message = "Name is required")
         String name,
 
@@ -18,7 +17,5 @@ public record RegisterRequest(
         @Size(min = 8, message = "Password must contain at least 8 characters")
         String password,
 
-        @NotNull(message = "Department ID is required")
         Long departmentId
-
 ) {}

@@ -1,0 +1,291 @@
+.page {
+  display: grid;
+  gap: 28px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+
+  h1 {
+    margin: 5px 0 0;
+    color: #1d2945;
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.045em;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.description,
+.formDescription {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.description {
+  margin: 8px 0 0;
+}
+
+.countCard,
+.formCard,
+.departmentCard,
+.stateCard,
+.errorMessage {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.countCard {
+  display: grid;
+  min-width: 150px;
+  gap: 4px;
+  padding: 15px 19px;
+}
+
+.countValue {
+  color: #1d2945;
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.countLabel {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.formCard {
+  padding: 24px;
+
+  h2 {
+    margin: 0;
+    color: #1d2945;
+    font-size: 18px;
+  }
+}
+
+.formDescription {
+  margin: 8px 0 20px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  color: #34405a;
+  font-size: 12px;
+  font-weight: 650;
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid #dfe4ee;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #1d2945;
+    padding: 11px 12px;
+    font: inherit;
+    font-weight: 450;
+
+    &:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgb(49 87 213 / 12%);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #d92d20;
+    }
+  }
+
+  input {
+    min-height: 44px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.fieldError {
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 450;
+}
+
+.submitButton {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+.successMessage,
+.errorMessage {
+  margin-bottom: 14px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.successMessage {
+  border: 1px solid #a9dfc0;
+  border-radius: 8px;
+  background: #f0fbf4;
+  color: #176b3b;
+}
+
+.errorMessage {
+  border-color: #f2c4c0;
+  background: #fff8f7;
+  color: #a4261d;
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  button {
+    min-height: 34px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.listSection {
+  display: grid;
+  gap: 14px;
+}
+
+.listHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    color: #1d2945;
+    font-size: 18px;
+  }
+
+  span {
+    color: var(--color-muted);
+    font-size: 12px;
+  }
+}
+
+.departmentGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.departmentCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+}
+
+.departmentMark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf1ff;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.departmentCard {
+  h3 {
+    margin: 0;
+    color: #263251;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 6px 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  span {
+    color: #798399;
+    font-size: 11px;
+  }
+}
+
+.stateCard {
+  padding: 20px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .countCard {
+    min-width: 0;
+  }
+
+  .departmentGrid {
+    grid-template-columns: 1fr;
+  }
+}
